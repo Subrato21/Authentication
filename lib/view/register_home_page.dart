@@ -1,5 +1,5 @@
 import 'package:authentication/view/login_home_page.dart';
-import 'package:authentication/view/resent_otp_home_page.dart';
+import 'package:authentication/view/otp_home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:authentication/controller/register_contoller.dart';
@@ -57,8 +57,9 @@ class RegisterHomePage extends StatelessWidget {
                           // Navigate to verfiy page to register the user.
                           Get.off(
                             () => OtpHomePage(
-                                username: registerController
-                                    .usernameController.value.text),
+                              username: registerController
+                                  .usernameController.value.text,
+                            ),
                           );
                         }
                       },

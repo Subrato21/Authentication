@@ -19,7 +19,7 @@ class ResentOtpController extends GetxController {
 
       if (success) {
         Get.snackbar(
-          'OTP Sent',
+          'OTP has been sent to your registered email or phone number',
           _otpServices.lastMessage,
           snackPosition: SnackPosition.BOTTOM,
           backgroundColor: Colors.green,
@@ -27,7 +27,7 @@ class ResentOtpController extends GetxController {
         );
       } else {
         Get.snackbar(
-          'Failed',
+          'Failed to sent code',
           _otpServices.lastMessage,
           snackPosition: SnackPosition.BOTTOM,
           backgroundColor: Colors.red,

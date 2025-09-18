@@ -1,3 +1,5 @@
+import 'package:authentication/splash_screen.dart';
+import 'package:authentication/view/intro_page.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:authentication/services/login_services.dart';
@@ -23,7 +25,8 @@ class LoginController extends GetxController {
       );
 
       if (success) {
-        Get.snackbar('Login Successful', 'Congratulations!');
+        Get.to(() => const SplashScreen()); // Show splash
+        await Future.delayed(const Duration(seconds: 3));
       } else {
         Get.snackbar('Login Failed', _loginService.lastMessage);
       }
@@ -35,5 +38,11 @@ class LoginController extends GetxController {
     }
 
     return success;
+  }
+
+  //  CHANGED: Logout method
+  void logout() async {
+    await _loginService.logout();
+    Get.to(() => IntroPage()); //  navigate to intro page
   }
 }

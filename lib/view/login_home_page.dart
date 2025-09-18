@@ -1,12 +1,13 @@
-import 'package:authentication/view/register_home_page.dart';
-import 'package:authentication/view/welcome_page.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:authentication/controller/login_controller.dart';
+import 'package:authentication/view/register_home_page.dart';
+import 'package:authentication/view/welcome_page.dart';
 
 class LoginHomePage extends StatelessWidget {
-  final LoginController controller = Get.put(LoginController());
   LoginHomePage({super.key});
+
+  final LoginController controller = Get.put(LoginController());
 
   @override
   Widget build(BuildContext context) {
@@ -41,8 +42,7 @@ class LoginHomePage extends StatelessWidget {
                       : () async {
                           bool success = await controller.loginApi();
                           if (success) {
-                            // Navigate to WelcomePage and remove login page from stack
-                            Get.off(() => WelcomePage());
+                            Get.off(() => const WelcomePage());
                           }
                         },
                   child: controller.isLoading.value
